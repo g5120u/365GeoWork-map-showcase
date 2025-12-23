@@ -1,0 +1,27 @@
+# 依賴套件
+node_modules/
+package-lock.json
+
+# 環境變數
+.env
+.env.local
+
+# 日誌檔案
+*.log
+logs/
+
+# 作業系統檔案
+.DS_Store
+Thumbs.db
+
+# 編輯器設定
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 暫存檔案
+tmp/
+temp/
+

@@ -1,0 +1,21 @@
+{
+  "name": "365geowork-showcase",
+  "version": "1.0.0",
+  "description": "365GeoWork 地圖任務展示模組 - 僅供工程能力展示使用",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "showcase",
+    "map",
+    "demo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+

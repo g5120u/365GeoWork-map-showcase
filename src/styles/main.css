@@ -1,0 +1,249 @@
+/* 全域樣式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Segoe UI', 'Microsoft JhengHei', '微軟正黑體', Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* 地圖容器 */
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* 任務標記點樣式 */
+.task-marker {
+  background: transparent;
+  border: none;
+}
+
+.marker-icon {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-pulse {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #667eea;
+  opacity: 0.6;
+  animation: pulse 2s infinite;
+}
+
+.marker-content {
+  position: relative;
+  z-index: 1;
+  background: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 2px solid #667eea;
+}
+
+.marker-price {
+  font-size: 10px;
+  font-weight: bold;
+  color: #667eea;
+  text-align: center;
+  line-height: 1;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+/* 任務彈窗樣式 */
+.task-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+}
+
+.task-popup-content {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 90%;
+  width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: popupFadeIn 0.3s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.task-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.task-popup-close:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.task-popup-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16px;
+  padding-right: 40px;
+}
+
+.task-popup-body {
+  color: #666;
+}
+
+.task-popup-description {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.task-popup-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-info-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 14px;
+}
+
+.task-info-label {
+  font-weight: 600;
+  color: #666;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.task-info-value {
+  color: #333;
+  flex: 1;
+}
+
+.task-info-value.price {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.task-popup-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.task-popup-note small {
+  color: #999;
+  font-size: 12px;
+}
+
+/* Leaflet Popup 自訂樣式（備用） */
+.leaflet-popup-content {
+  margin: 16px;
+  font-family: 'Segoe UI', 'Microsoft JhengHei', '微軟正黑體', Arial, sans-serif;
+}
+
+.leaflet-popup-content h4 {
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.leaflet-popup-content p {
+  margin: 4px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+  .task-popup-content {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .task-popup-title {
+    font-size: 18px;
+  }
+
+  .marker-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .marker-content {
+    width: 35px;
+    height: 35px;
+  }
+
+  .marker-price {
+    font-size: 9px;
+  }
+}
+

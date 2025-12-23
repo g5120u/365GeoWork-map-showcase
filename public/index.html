@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365GeoWork - 地圖任務展示模組</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- 自訂樣式 -->
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <!-- 地圖容器 -->
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- 任務彈窗組件 -->
+    <script src="/components/task-popup.js"></script>
+    
+    <!-- 地圖控制器 -->
+    <script src="/map/map-controller.js"></script>
+    
+    <!-- 主應用程式 -->
+    <script>
+        // 等待 DOM 載入完成
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('應用程式初始化中...');
+
+            // 初始化地圖控制器
+            const mapController = new MapController();
+            
+            // 初始化地圖（高雄市中心）
+            mapController.init('map', [22.6273, 120.3014], 13);
+
+            // 載入任務資料
+            try {
+                const response = await fetch('/api/tasks');
+                if (!response.ok) {
+                    throw new Error('無法載入任務資料');
+                }
+                const tasks = await response.json();
+                
+                // 將任務顯示在地圖上
+                mapController.loadTasks(tasks);
+                
+                console.log('任務資料載入完成');
+            } catch (error) {
+                console.error('載入任務資料時發生錯誤：', error);
+                alert('無法載入任務資料，請檢查伺服器連線');
+            }
+
+            // ESC 鍵關閉彈窗
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && typeof taskPopup !== 'undefined') {
+                    taskPopup.hide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

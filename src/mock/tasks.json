@@ -1,0 +1,87 @@
+[
+  {
+    "id": "task-001",
+    "title": "外送任務 - 六合夜市",
+    "description": "將餐點從六合夜市送至前金區客戶",
+    "price": 120,
+    "location": {
+      "lat": 22.6315,
+      "lng": 120.3012,
+      "address": "高雄市新興區六合二路"
+    },
+    "type": "外送",
+    "estimatedTime": "25-35分鐘",
+    "distance": "2.5公里"
+  },
+  {
+    "id": "task-002",
+    "title": "外送任務 - 鼎泰豐",
+    "description": "將餐點從鼎泰豐送至前鎮區客戶",
+    "price": 150,
+    "location": {
+      "lat": 22.6069,
+      "lng": 120.3035,
+      "address": "高雄市前鎮區中華五路789號"
+    },
+    "type": "外送",
+    "estimatedTime": "30-40分鐘",
+    "distance": "3.2公里"
+  },
+  {
+    "id": "task-003",
+    "title": "外送任務 - 阿婆冰店",
+    "description": "將冰品從阿婆冰店送至苓雅區客戶",
+    "price": 80,
+    "location": {
+      "lat": 22.6205,
+      "lng": 120.3128,
+      "address": "高雄市苓雅區中正二路"
+    },
+    "type": "外送",
+    "estimatedTime": "20-30分鐘",
+    "distance": "1.8公里"
+  },
+  {
+    "id": "task-004",
+    "title": "外送任務 - 老江紅茶牛奶",
+    "description": "將飲品從老江紅茶牛奶送至三民區客戶",
+    "price": 90,
+    "location": {
+      "lat": 22.6401,
+      "lng": 120.3018,
+      "address": "高雄市三民區建國三路"
+    },
+    "type": "外送",
+    "estimatedTime": "15-25分鐘",
+    "distance": "1.5公里"
+  },
+  {
+    "id": "task-005",
+    "title": "外送任務 - 丹丹漢堡",
+    "description": "將餐點從丹丹漢堡送至鳳山區客戶",
+    "price": 100,
+    "location": {
+      "lat": 22.6254,
+      "lng": 120.3567,
+      "address": "高雄市鳳山區中山西路"
+    },
+    "type": "外送",
+    "estimatedTime": "35-45分鐘",
+    "distance": "4.5公里"
+  },
+  {
+    "id": "task-006",
+    "title": "外送任務 - 吳記肉圓",
+    "description": "將餐點從吳記肉圓送至左營區客戶",
+    "price": 110,
+    "location": {
+      "lat": 22.6865,
+      "lng": 120.2945,
+      "address": "高雄市左營區左營大路"
+    },
+    "type": "外送",
+    "estimatedTime": "30-40分鐘",
+    "distance": "3.8公里"
+  }
+]
+
